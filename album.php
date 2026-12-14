@@ -14,7 +14,10 @@ $album = $id ? $db->get('kategori', ['id' => $id, 'user_id' => $uid]) : false;
 
 atas($album ? 'album: ' . $album['nama'] : 'album');
 if ($album) {
-    $data = $db->getWhere('referensi', ['kategori_id' => $id, 'user_id' => $uid]);
+    $data = $db->sql("SELECT r.* FROM referensi r
+        JOIN referensi_album ra ON ra.referensi_id = r.id
+        WHERE ra.kategori_id = $id AND r.user_id = $uid
+        ORDER BY r.id DESC");
     echo '<div class="galeri">';
     foreach ($data as $r) {
         echo '<figure><img src="uploads/' . e($r['file_gambar']) . '" alt="' . e($r['judul']) . '">'

@@ -6,7 +6,7 @@ class Database
     private $username = "root";
     private $password = "";
     private $dbname = "niskala_db";
-    private $port="3306"; // 3306
+    private $port="3306";
 
     public function __construct()
     {
@@ -83,7 +83,6 @@ public function del($tabel,$where)
     $setCondition = implode(" AND ", $setCondition);
     
     $query = $this->db->prepare("DELETE FROM $tabel where $setCondition");
-    //$query->bindParam(1, $kd_siswa);
     $query->execute();
     return $query->rowCount();
 }

@@ -3,14 +3,19 @@ require 'auth.php';
 $pesan = '';
 if ($post) {
     $judul = trim((string) ($_POST['judul'] ?? ''));
-    $album = $db->get('kategori', ['id' => (int) ($_POST['album'] ?? 0), 'user_id' => $uid]);
+    $album = [];
+    foreach ((array) ($_POST['album'] ?? []) as $a) {
+        if ($db->get('kategori', ['id' => (int) $a, 'user_id' => $uid])) {
+            $album[(int) $a] = (int) $a;
+        }
+    }
     $file = $_FILES['gambar'] ?? null;
     $jenis = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/gif' => 'gif'];
 
     if ($judul === '' || mb_strlen($judul) > 100 || !$album) {
-        $pesan = 'Isi judul (maks. 100 karakter) dan pilih album.';
-    } elseif (!$file || $file['error'] !== UPLOAD_ERR_OK || $file['size'] > 2 * 1024 * 1024) {
-        $pesan = 'Gambar gagal diunggah. Ukuran maksimal 2 MB.';
+        $pesan = 'Isi judul (maks. 100 karakter) dan pilih minimal satu album.';
+    } elseif (!$file || $file['error'] !== UPLOAD_ERR_OK || $file['size'] > 5 * 1024 * 1024) {
+        $pesan = 'Gambar gagal diunggah. Ukuran maksimal 5 MB.';
     } else {
         $mime = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
         $nama = isset($jenis[$mime]) ? bin2hex(random_bytes(16)) . '.' . $jenis[$mime] : '';
@@ -20,12 +25,15 @@ if ($post) {
             $pesan = 'File tidak bisa disimpan di folder uploads.';
         } elseif ($db->insert('referensi', [
             'user_id' => $uid,
-            'kategori_id' => $album['id'],
             'judul' => $judul,
             'file_gambar' => $nama,
             'catatan' => trim((string) ($_POST['catatan'] ?? ''))
         ])) {
-            header('Location: album.php?id=' . (int) $album['id']);
+            $baru = $db->get('referensi', ['file_gambar' => $nama]);
+            foreach ($album as $a) {
+                $db->insert('referensi_album', ['referensi_id' => $baru['id'], 'kategori_id' => $a]);
+            }
+            header('Location: album.php?id=' . reset($album));
             exit;
         } else {
             unlink(__DIR__ . '/uploads/' . $nama);
@@ -42,11 +50,13 @@ if (!$daftar) {
 <form method="post" enctype="multipart/form-data">
   <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
   <input name="judul" placeholder="Judul referensi" maxlength="100" required>
-  <select name="album" required>
-    <?php foreach ($daftar as $k): ?>
-      <option value="<?= (int) $k['id'] ?>"><?= e($k['nama']) ?></option>
-    <?php endforeach; ?>
-  </select>
+  <p>Masukkan ke album:</p>
+  <?php foreach ($daftar as $k): ?>
+    <label style="display:block;margin-bottom:8px">
+      <input type="checkbox" name="album[]" value="<?= (int) $k['id'] ?>" style="width:auto">
+      <?= e($k['nama']) ?>
+    </label>
+  <?php endforeach; ?>
   <input type="file" name="gambar" accept="image/*" required>
   <input name="catatan" placeholder="Catatan (boleh kosong)">
   <button class="tombol">Unggah</button>

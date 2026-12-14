@@ -4,3 +4,10 @@ select{width:100%;margin-bottom:12px;padding:12px;border:1px solid #B08D57;backg
 .galeri{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
 .galeri figure{margin:0;padding:8px;background:#fff;box-shadow:0 4px 10px rgba(62,44,35,.25)}
 .galeri img{width:100%;aspect-ratio:1;object-fit:cover}
+
+form[enctype]{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+form[enctype] > input,form[enctype] > p,form[enctype] > button{flex:0 0 100%;margin:0 0 4px}
+form[enctype] label{position:relative;padding:8px 16px;border:1px solid #6B6B47;border-radius:20px;cursor:pointer}
+form[enctype] label input{position:absolute;opacity:0}
+form[enctype] label:has(:checked){background:#6B6B47;color:#FFFBF1}
+form[enctype] label:has(:focus-visible){outline:3px solid #B08D57}
