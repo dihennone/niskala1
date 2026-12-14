@@ -7,6 +7,8 @@ atas('meja kerja');
 <div class="ikon">
   <a href="album.php">album</a>
   <a href="unggah.php">unggah</a>
+  <a href="cari.php">cari</a>
+  <a href="cari.php?favorit=1">favorit</a>
 </div>
 <a href="logout.php" class="tombol">Keluar</a>
 </div></main><script src="assets/js/niskala.js"></script></body></html>
