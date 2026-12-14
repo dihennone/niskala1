@@ -1,0 +1,6 @@
+select{width:100%;margin-bottom:12px;padding:12px;border:1px solid #B08D57;background:#fff;font:16px Lora,serif}
+.ikon a{color:#3E2C23;text-decoration:none}
+.ikon a::before{content:"";display:block;width:70px;height:50px;margin:0 auto 8px;background:#E4C99A;border:3px solid #3E2C23;border-radius:3px 14px 6px 6px}
+.galeri{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.galeri figure{margin:0;padding:8px;background:#fff;box-shadow:0 4px 10px rgba(62,44,35,.25)}
+.galeri img{width:100%;aspect-ratio:1;object-fit:cover}
