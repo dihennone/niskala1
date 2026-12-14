@@ -21,7 +21,7 @@ if ($album) {
     echo '<div class="galeri">';
     foreach ($data as $r) {
         echo '<figure><img src="uploads/' . e($r['file_gambar']) . '" alt="' . e($r['judul']) . '">'
-           . '<figcaption>' . e($r['judul']) . '</figcaption></figure>';
+           . '<figcaption>' . e($r['judul']) . '<br><a href="ubah.php?id=' . (int) $r['id'] . '">ubah / hapus</a></figcaption></figure>';
     }
     echo '</div>';
     if (!$data) echo '<p>Album ini masih kosong.</p>';
