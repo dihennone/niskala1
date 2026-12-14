@@ -9,4 +9,4 @@ atas('meja kerja');
   <a href="unggah.php">unggah</a>
 </div>
 <a href="logout.php" class="tombol">Keluar</a>
-</div></main><script src="niskala.js"></script></body></html>
+</div></main><script src="assets/js/niskala.js"></script></body></html>

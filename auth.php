@@ -20,11 +20,11 @@ function atas($judul) {
     echo '<!doctype html><html lang="id"><head><meta charset="utf-8">'
        . '<meta name="viewport" content="width=device-width, initial-scale=1">'
        . '<title>' . e($judul) . ' - Niskala</title>'
-       . '<link rel="stylesheet" href="niskala.css"><link rel="stylesheet" href="tambahan.css">'
+       . '<link rel="stylesheet" href="assets/css/niskala.css"><link rel="stylesheet" href="assets/css/tambahan.css">'
        . '</head><body><main class="jendela lebar"><div class="judul">' . e($judul)
        . '</div><div class="isi">';
 }
 function bawah() {
     echo '<p><a href="dashboard.php">Kembali ke meja kerja</a></p></div></main>'
-       . '<script src="niskala.js"></script></body></html>';
+       . '<script src="assets/js/niskala.js"></script></body></html>';
 }

@@ -1,0 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Lora:ital@0;1&display=swap');
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:64px 16px;background:linear-gradient(#F3E9D2 70%,#C9B48C 70%) fixed;color:#3E2C23;font-family:Lora,serif}
+.jendela{width:100%;max-width:420px;background:#FFFBF1;border:2px solid #3E2C23;border-radius:10px;box-shadow:8px 8px 0 rgba(62,44,35,.2);overflow:hidden}
+.jendela.lebar{max-width:640px}
+.judul{padding:10px 16px;background:#3E2C23;color:#F3E9D2;font:600 17px 'Playfair Display',serif}
+.isi{padding:28px;text-align:center}
+h1{margin:0 0 20px;font:600 38px 'Playfair Display',serif}
+h1 span{color:#A4553A}
+input{width:100%;margin-bottom:12px;padding:12px;border:1px solid #B08D57;background:#fff;font:16px Lora,serif}
+.tombol{display:inline-block;padding:11px 28px;border:0;border-radius:6px;background:#A4553A;color:#FFFBF1;font:16px Lora,serif;cursor:pointer;text-decoration:none}
+.tombol:active{transform:translateY(2px)}
+a{color:#A4553A}
+.pesan{margin-bottom:14px;padding:10px;border:1px dashed #A4553A}
+.ikon{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;margin:28px 0}
+.ikon button{border:0;background:none;color:#3E2C23;font:16px Lora,serif;cursor:pointer}
+.ikon button::before{content:"";display:block;width:70px;height:50px;margin:0 auto 8px;background:#E4C99A;border:3px solid #3E2C23;border-radius:3px 14px 6px 6px}
+#suara{position:fixed;top:14px;left:14px;padding:8px 14px;background:#FFFBF1;border:2px solid #3E2C23;border-radius:6px;font:14px Lora,serif;cursor:pointer}

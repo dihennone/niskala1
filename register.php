@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Daftar - Niskala</title>
-  <link rel="stylesheet" href="niskala.css">
+  <link rel="stylesheet" href="assets/css/niskala.css">
 </head>
 <body>
   <main class="jendela">
@@ -65,6 +65,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <p><a href="index.php">Sudah punya akun? Masuk</a></p>
     </div>
   </main>
-  <script src="niskala.js"></script>
+  <script src="assets/js/niskala.js"></script>
 </body>
 </html>

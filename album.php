@@ -34,4 +34,4 @@ if ($album) {
     echo '</div>';
 }
 bawah();
-echo '<script src="zoom.js"></script>';
+echo '<script src="assets/js/zoom.js"></script>';
