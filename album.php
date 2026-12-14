@@ -25,6 +25,7 @@ if ($album) {
     }
     echo '</div>';
     if (!$data) echo '<p>Album ini masih kosong.</p>';
+    echo '<p><a href="ubah-album.php?id=' . $id . '">ubah / hapus album</a></p>';
     echo '<p><a href="album.php">Semua album</a></p>';
 } else {
     if ($pesan) echo '<div class="pesan">' . e($pesan) . '</div>';
@@ -38,3 +39,4 @@ if ($album) {
 }
 bawah();
 echo '<script src="assets/js/zoom.js"></script>';
+echo '<script src="assets/js/cari-album.js"></script>';
