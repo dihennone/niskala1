@@ -11,3 +11,9 @@ form[enctype] label{position:relative;padding:8px 16px;border:1px solid #6B6B47;
 form[enctype] label input{position:absolute;opacity:0}
 form[enctype] label:has(:checked){background:#6B6B47;color:#FFFBF1}
 form[enctype] label:has(:focus-visible){outline:3px solid #B08D57}
+.jendela{position:relative;z-index:1}
+.hias.kiri{position:fixed;bottom:-0vh;max-height:34vh;max-width:22vw;width:auto;pointer-events:none;z-index:0}
+.hias.kiri{left:4vw}
+.hias.kanan{position:fixed;bottom:3vh;max-height:42vh;max-width:28vw;width:auto;pointer-events:none;z-index:0}
+.hias.kanan{right:4vw}
+@media(max-width:900px){.hias{display:none}}

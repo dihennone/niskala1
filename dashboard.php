@@ -2,6 +2,8 @@
 require 'auth.php';
 atas('meja kerja');
 ?>
+<img class="hias kiri" src="assets/img/hias-kiri.png" alt="">
+<img class="hias kanan" src="assets/img/hias-kanan.png" alt="">
 <h1>halo! <span><?= e($_SESSION['user']) ?></span></h1>
 <p><i>Mengubah Imajinasi, Menjadi Karya.</i></p>
 <div class="ikon">
