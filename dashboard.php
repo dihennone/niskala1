@@ -7,6 +7,9 @@ atas('meja kerja');
 <div class="ikon">
   <a href="album.php">album</a>
   <a href="unggah.php">unggah</a>
+  <?php if (in_array($_SESSION['role'] ?? '', ['admin', 'superadmin'])): ?>
+  <a href="admin.php">admin</a>
+  <?php endif; ?>
   <a href="cari.php">cari</a>
   <a href="cari.php?favorit=1">favorit</a>
 </div>
